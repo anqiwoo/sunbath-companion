@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ☀️ Sunbath Companion
 
-## Getting Started
+A friendly web app that tells you the best times to sunbathe today and tomorrow.
 
-First, run the development server:
+It combines accurate global weather and air-quality data to score every daylight hour, so you can step outside at the perfect moment.
+
+![Sunbath Companion](https://user-images.githubusercontent.com/placeholder.png)
+
+## Features
+
+- 🔍 **Location search** — type any city or use your current location
+- 📅 **Today + Tomorrow** tabs
+- 📊 **Interactive hourly chart** — score, UV, temperature, or cloud cover
+- 🌤 **Smart scoring** — considers:
+  - Solar elevation (sun angle)
+  - UV index
+  - Cloud cover
+  - Temperature
+  - Wind speed
+  - Precipitation probability
+  - Air quality (AQI, PM2.5, ozone)
+- 🏆 **Best sunbath window** highlighted at the top
+- ☕ **Tip section** with Buy Me a Coffee / Ko-fi links
+- 📱 **Responsive, warm, sunny UI**
+
+## Data sources
+
+All weather and air-quality data comes from [Open-Meteo](https://open-meteo.com), a free, high-quality global forecasting service. No API key is required.
+
+## Getting started
 
 ```bash
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build for production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Static files are output to the `dist/` folder.
 
-## Learn More
+## Customization
 
-To learn more about Next.js, take a look at the following resources:
+### Add your own tip links
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open `lib/config.ts` and replace the placeholder URLs:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+export const TIP_LINKS = {
+  buyMeACoffee: "https://www.buymeacoffee.com/YOUR_USERNAME",
+  koFi: "https://ko-fi.com/YOUR_USERNAME",
+};
+```
 
-## Deploy on Vercel
+### Change the default location
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Edit the `DEFAULT_LOCATION` object in the same file.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## H-1B / visa note
+
+This app includes a short, general note for H-1B holders about accepting tips or donations for a personal side project. It is **not legal advice**. If you plan to collect tips, consider speaking with an immigration attorney to make sure it fits your status.
+
+## License
+
+MIT — use it, fork it, sunbathe with it.
