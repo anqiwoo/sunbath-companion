@@ -4,8 +4,6 @@ A cute, minimal web app that finds the best times to sunbathe over the next 7 da
 
 It uses real weather and air-quality data to score every daylight hour, so you can step outside at the perfect moment — without scrolling through long forecasts.
 
-![Sunbath Companion](https://user-images.githubusercontent.com/placeholder.png)
-
 ## Features
 
 - 🔍 **Location search** — type any city or use your current location
@@ -102,6 +100,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          BASE_PATH: /sunbath-companion
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
